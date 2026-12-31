@@ -52,7 +52,7 @@ Requer Python 3.11 ou superior.
 
 5. Inicie o painel:
 
-       streamlit run src/app.py
+       python -m streamlit run main.py
 
 Também é possível iniciar com python main.py.
 
@@ -65,3 +65,23 @@ A função build_data_context prepara as métricas e os dados mensais. A funçã
 ## Notebook
 
 Abra main.ipynb na raiz para acompanhar a inspeção dos dados originais, a distribuição de variáveis, comparações entre grupos e as etapas Extract, Transform e Load. O encerramento do notebook resume os principais módulos usados pelo painel e pelo assistente.
+
+## Melhorias implementadas listando o que você construiu:
+  
+-2 menus no painel (Painel e Converse com os dados).
+
+-Function Calling (run_agent) ativado no chat.
+
+-Métrica e ferramenta nova average_revenue_per_customer (receita média por cliente).
+
+-Gráfico Top 5 cidades por receita.
+
+## Prints dos resultados das melhorias:
+
+<img width="1470" height="956" alt="Captura de Tela 2026-12-31 às 09 38 12" src="https://github.com/user-attachments/assets/8f0ecb78-3580-42d0-bb14-ace3d3258b57" />
+<img width="1470" height="956" alt="Captura de Tela 2026-12-31 às 09 59 13" src="https://github.com/user-attachments/assets/95391565-521b-456c-a6e5-a638dff19752" />
+<img width="1470" height="956" alt="Captura de Tela 2026-12-31 às 10 25 59" src="https://github.com/user-attachments/assets/5edb99d4-b5b5-4e4d-b3d4-613cd58b3152" />
+<img width="1470" height="956" alt="Captura de Tela 2026-12-31 às 10 25 46" src="https://github.com/user-attachments/assets/7232461e-5935-4962-a619-b3d3d4bd343b" />
+
+
+
