@@ -33,6 +33,11 @@ def ticket_medio(dados: pd.DataFrame) -> float:
     return receita_total(dados) / pedidos if pedidos else 0.0
 
 
+def receita_media_por_cliente(dados: pd.DataFrame) -> float:
+    """Receita concluída dividida pela quantidade de clientes distintos com pedidos concluídos."""
+    clientes = clientes_unicos(dados)
+    return receita_total(dados) / clientes if clientes else 0.0
+
 def taxa_cancelamento(dados: pd.DataFrame) -> float:
     """Percentual de pedidos cancelados entre todos os pedidos distintos."""
     total = dados["pedido_id"].nunique()
@@ -44,3 +49,9 @@ def receita_por_mes(dados: pd.DataFrame) -> pd.DataFrame:
     """Agrega receita concluída por mês, em ordem cronológica."""
     return (pedidos_concluidos(dados).groupby("mes", as_index=False)["receita"]
             .sum().sort_values("mes"))
+
+
+def top_cidades(dados: pd.DataFrame) -> pd.DataFrame:
+    """Retorna as 5 cidades com maior receita concluída."""
+    return (pedidos_concluidos(dados).groupby("cidade", as_index=False)["receita"]
+            .sum().sort_values("receita", ascending=False).head(5))

@@ -8,6 +8,7 @@ from src.metrics import (
     receita_por_mes,
     total_pedidos,
     receita_total,
+    top_cidades,
 )
 
 @st.cache_data
@@ -15,12 +16,17 @@ def load_data():
     return pd.read_csv("data_processed/sales_clean.csv", sep=";", decimal=",")
 
 def main():
+    
+  
     st.set_page_config(
         page_title="DataPilot",
-        page_icon=":material/analytics",
+        page_icon="📊",
         layout="wide",
     )
-    
+    pagina = st.sidebar.radio("Menu",["Painel", "Converse com os dados"])
+    if pagina == "Converse com os dados":
+        data_chat()
+        return
     df = load_data()
 
     with st.sidebar:
@@ -43,7 +49,8 @@ def main():
             st.caption("Visão consolidada das vendas por categoria e período")
         st.badge("Painel de vendas", icon=":material/space_dashboard:", color='violet')
     st.space("small")
-    
+
+   
     revenue_panel, secondary_panel = st.columns([1.65,1])
     revenue_panel.metric(
         ":violet-badge[:material/paid: Receita total]",
@@ -98,6 +105,12 @@ def main():
             width="stretch",
             config={"displayModeBar": False, "scrollZoom": False},
         )
+
+    st.subheader("Top 5 cidades por receita")
+    cidades_df = top_cidades(filtered_df)
+    fig_cidades = px.bar(cidades_df, x="cidade", y="receita")
+    st.plotly_chart(fig_cidades, use_container_width=True)
+    
 def data_chat():
     st.markdown(
         """
